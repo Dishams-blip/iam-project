@@ -4,10 +4,11 @@ from flask_mysqldb import MySQL
 import boto3
 app = Flask(__name__)
 
-app.config['MYSQL_HOST'] = 'localhost'
-app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = 'dishadb'
-app.config['MYSQL_DB'] = 'iam_system'
+app.config['MYSQL_HOST'] = 'mysql-ca7b350-dishasridhara1-07e3.l.aivencloud.com'
+app.config['MYSQL_USER'] = 'avnadmin'
+app.config['MYSQL_PASSWORD'] = 'AVNS_4q8dVHGrMwkZA-1_MyD'
+app.config['MYSQL_DB'] = 'defaultdb'
+app.config['MYSQL_PORT'] = 18354
 
 mysql = MySQL(app)
 iam = boto3.client('iam')
