@@ -1,0 +1,6 @@
+Flask
+flask-mysqldb
+boto3
+gunicorn
+Werkzeug
+mysqlclient
