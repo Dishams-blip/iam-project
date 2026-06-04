@@ -4,13 +4,11 @@ from flask_mysqldb import MySQL
 import boto3
 app = Flask(__name__)
 
-import os
-
-app.config['MYSQL_HOST'] = os.getenv('MYSQL_HOST')
-app.config['MYSQL_USER'] = os.getenv('MYSQL_USER')
-app.config['MYSQL_PASSWORD'] = os.getenv('MYSQL_PASSWORD')
-app.config['MYSQL_DB'] = os.getenv('MYSQL_DB')
-app.config['MYSQL_PORT'] = int(os.getenv('MYSQL_PORT', 18354))
+app.config['MYSQL_HOST'] = 'mysql-ca7b350-dishasridhara1-07e3.l.aivencloud.com'
+app.config['MYSQL_USER'] = 'avnadmin'
+app.config['MYSQL_PASSWORD'] = 'AVNS_4q8dVHGrMwkZA-1_MyD'
+app.config['MYSQL_DB'] = 'defaultdb'
+app.config['MYSQL_PORT'] = 18354
 
 mysql = MySQL(app)
 iam = boto3.client('iam')
@@ -107,7 +105,7 @@ def add_user():
         # Create IAM User in AWS
         aws_username = name.replace(" ", "")
 
-        iam.create_user(
+        """iam.create_user(
             UserName=aws_username
         )
         if role == "Admin":
@@ -126,7 +124,7 @@ def add_user():
             iam.add_user_to_group(
                 GroupName="Employee",
                 UserName=name.replace(" ","")
-            )
+            )"""
         cur.execute(
     """
     INSERT INTO audit_logs(username, action_performed) VALUES(%s,%s)
@@ -263,7 +261,7 @@ def delete_user(id):
 
     aws_username = user[0].replace(" ", "")
 
-    try:
+    """try:
 
         groups = iam.list_groups_for_user(
             UserName=aws_username
@@ -281,7 +279,7 @@ def delete_user(id):
         )
 
     except Exception as e:
-        print("AWS Error:", e)
+        print("AWS Error:", e)"""
 
     cur.execute(
         """
